@@ -3,7 +3,7 @@ name: CI
 # Selective, path/risk-based CI (v2). A small PR must not drag the full ~10-minute cross-OS + browser
 # suite. Each change is classified into stable groups; only the relevant suites run on a PR. The FULL
 # authoritative gate (full deterministic suite x2 OS + real browser acceptance) still runs on push to
-# main, nightly, release tags, manual dispatch, or the `full-ci` label.
+# main, release tags, manual dispatch, or the `full-ci` label.
 #
 # Safety unchanged: no external send, no live provider credentials, no real third-party target, no
 # secrets. PROSPECT_RADAR_EXTERNAL_SEND_DISABLED=1 for all jobs; sending uses the confined local sink.
@@ -19,8 +19,6 @@ on:
     # `labeled` makes the manual ci-*/full-ci override actually start a run when a label is added.
     # `unlabeled` is intentionally omitted so removing a label cannot cancel an in-flight forced gate.
     types: [opened, synchronize, reopened, labeled]
-  schedule:
-    - cron: "0 3 * * *" # nightly full gate on main
   workflow_dispatch:
 
 permissions:
