@@ -19,6 +19,10 @@ again always creates a new run and leaves earlier runs untouched.
 Runtime: `core/dashboard/demos.py` (read projection, start path, HTML fragments) with routes in
 `core/scout/dashboard.py`. Tests: `tests/test_demo_dashboard.py`.
 
+For the separate offline retrieval, locator and real local RAG examples, see the
+[portfolio walkthrough](PORTFOLIO_WALKTHROUGH.md). These are CLI demonstrations;
+they do not add a model provider or an execution route to the Dashboard.
+
 ## What the result pages show
 
 - **QA**: the scoped verdict (`FIX_VERIFIED`, `RETEST_FAILED`, `BASELINE_NOT_REPRODUCED` or

@@ -10,9 +10,42 @@ AI QA Factory is a **local-first Python workbench** for AI-assisted quality engi
 
 The engineering focus is on making AI-assisted work **reviewable, testable, and traceable**: validating generated outputs, handling model failures, persisting workflow state, and requiring human approval before consequential actions.
 
-**Status:** an independent engineering project in active development, with implemented local workflows and a regression suite. Integrations have separate readiness requirements; passing deterministic tests does not establish live-provider acceptance or production readiness. See the [capability matrix](docs/CAPABILITY_MATRIX.md), [release notes](docs/releases/), and [open issues](https://github.com/dmytropogribnyy/ai-qa-factory/issues) for implementation boundaries and ongoing work.
+**Status:** an independent engineering portfolio project, with implemented local workflows and a regression suite. Integrations have separate readiness requirements; passing deterministic tests does not establish live-provider acceptance or production readiness. See the [capability matrix](docs/CAPABILITY_MATRIX.md), [release notes](docs/releases/), and [open issues](https://github.com/dmytropogribnyy/ai-qa-factory/issues) for implementation boundaries and ongoing work.
 
 **Stack:** Python · LiteLLM · OpenAI / Anthropic integrations · Playwright / Chromium · TypeScript scaffolds · SQLite · MCP · pytest · GitHub Actions.
+
+## Portfolio tour
+
+**[Five-minute walkthrough](docs/PORTFOLIO_WALKTHROUGH.md)** &nbsp; / &nbsp; [Run the demos](docs/DEMO_GUIDE.md) &nbsp; / &nbsp; [Inspect the benchmark](docs/LOCAL_RAG_EVALUATION.md)
+
+### Would you ship a change that scored 11/24 twice?
+
+![Local Qwen regression report showing three improvements and three regressions](docs/assets/demos/local-rag-regression.png)
+
+Three answers improved and three previously correct answers failed. The regression gate rejected the change. The benchmark guide explains how to reproduce the comparison.
+
+**Local generative RAG and model regression evaluation.** A real 4B model runs
+locally with BM25 retrieval, structural validation, quote verification and reference
+grading. See the [benchmark and reproducible setup](docs/LOCAL_RAG_EVALUATION.md).
+The [actual regression report](docs/assets/demos/local-rag-regression.png) rejects a
+candidate whose overall pass count stayed unchanged while three answers regressed.
+The optional model download and benchmark are separate from offline unit tests.
+
+**Can a real citation support the wrong answer?** Run `python -m tools.grounded_demo`
+from the project environment and open `outputs/grounded-demo/report.html`.
+The [offline evidence review](docs/grounded-demo.md) follows 24 synthetic questions
+from BM25 retrieval through answer extraction and verification. Inspect three missed
+answers and a negative control where the quote is genuine but describes the wrong plan.
+
+1. [QA evidence and retest](docs/assets/demos/qa-retest.png) shows what changed on a local fixture.
+2. [Output evaluation](docs/assets/demos/llm-evaluation.png) shows how a better average can hide a regression.
+3. **Locator repair** is a separate CLI example. After the browser setup below, run
+   `python tools/portfolio_repair.py` to review a proposed replacement, then
+   `python tools/portfolio_repair.py --approve` to try it in offline Chromium.
+   The original locator must be absent. The candidate must uniquely identify the expected
+   Pay button and trigger the expected state change. Only then does the in-memory result
+   adopt it. The fixture and candidate are predefined. No test files or real orders change.
+   Run `python -m pytest tests/test_portfolio_repair.py -q -rs` for negative controls.
 
 ## Product demos
 
